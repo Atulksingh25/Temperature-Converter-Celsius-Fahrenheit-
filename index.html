@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Temperature Converter</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 100px;
+    }
+    input, select {
+      padding: 10px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Temperature Converter</h1>
+  <input type="number" id="tempInput" placeholder="Enter temperature">
+  <select id="unit">
+    <option value="C">Celsius</option>
+    <option value="F">Fahrenheit</option>
+  </select>
+  <button onclick="convert()">Convert</button>
+  <h2 id="result"></h2>
+
+  <script>
+    function convert() {
+      let temp = document.getElementById('tempInput').value;
+      let unit = document.getElementById('unit').value;
+      let result = '';
+
+      // agr Celsius hai to Fahrenheit me convert karo
+      if (unit === 'C') {
+        result = (temp * 9/5) + 32 + ' °F';
+      } else {
+        // agr Fahrenheit hai to Celsius me convert karo
+        result = ((temp - 32) * 5/9).toFixed(2) + ' °C';
+      }
+
+      document.getElementById('result').textContent = 'Converted: ' + result;
+    }
+  </script>
+</body>
+</html>
